@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -236,7 +237,14 @@ def main() -> None:
     database_url = os.environ["DATABASE_URL"]
     apply_filter = not args.no_filter
 
+    WORKDAY_COOLDOWN_SECONDS = 20.0
+    WORKDAY_RETRY_WAIT_SECONDS = 45.0
+
     results: list[dict[str, Any]] = []
+    results_by_slug: dict[str, int] = {}
+    retry_workday: list[dict[str, Any]] = []
+    last_workday_sync_at: float | None = None
+
     with psycopg.connect(database_url) as conn:
         companies = interleave_by_ats(get_enabled_companies(conn, slug=args.company))
         if not companies:
@@ -244,12 +252,52 @@ def main() -> None:
             return
 
         for company in companies:
+            is_workday = company["ats_type"] == "workday"
+            if is_workday and last_workday_sync_at is not None:
+                elapsed = time.monotonic() - last_workday_sync_at
+                remaining = WORKDAY_COOLDOWN_SECONDS - elapsed
+                if remaining > 0:
+                    print(f"[{company['slug']}] Workday cooldown: waiting {remaining:.1f}s...")
+                    time.sleep(remaining)
+
             try:
-                results.append(sync_company(conn, company, args.dry_run, apply_filter))
+                result = sync_company(conn, company, args.dry_run, apply_filter)
             except Exception as exc:
                 conn.rollback()
-                results.append(
-                    {
+                result = {
+                    "slug": company["slug"],
+                    "status": "failed",
+                    "fetched": 0,
+                    "kept": 0,
+                    "new": 0,
+                    "closed": 0,
+                    "error": str(exc),
+                }
+
+            if is_workday:
+                last_workday_sync_at = time.monotonic()
+                if result["status"] == "failed" and "429" in (result.get("error") or ""):
+                    retry_workday.append(company)
+
+            results_by_slug[company["slug"]] = len(results)
+            results.append(result)
+
+        if retry_workday:
+            slugs = ", ".join(c["slug"] for c in retry_workday)
+            print(
+                f"\nWorkday 429 retry: waiting {WORKDAY_RETRY_WAIT_SECONDS:.0f}s "
+                f"before retrying {slugs} once..."
+            )
+            time.sleep(WORKDAY_RETRY_WAIT_SECONDS)
+            for idx, company in enumerate(retry_workday):
+                if idx > 0:
+                    print(f"[{company['slug']}] Workday cooldown: waiting {WORKDAY_COOLDOWN_SECONDS:.0f}s...")
+                    time.sleep(WORKDAY_COOLDOWN_SECONDS)
+                try:
+                    retry_result = sync_company(conn, company, args.dry_run, apply_filter)
+                except Exception as exc:
+                    conn.rollback()
+                    retry_result = {
                         "slug": company["slug"],
                         "status": "failed",
                         "fetched": 0,
@@ -258,7 +306,7 @@ def main() -> None:
                         "closed": 0,
                         "error": str(exc),
                     }
-                )
+                results[results_by_slug[company["slug"]]] = retry_result
 
         purged_count = 0
         if not args.dry_run:
