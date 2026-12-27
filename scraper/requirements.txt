@@ -2,3 +2,4 @@ httpx
 psycopg[binary]
 python-dotenv
 tenacity
+curl-cffi

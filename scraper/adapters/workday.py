@@ -2,16 +2,11 @@ import random
 import time
 from typing import Any
 
-import httpx
+from curl_cffi import requests as curl_requests
+from curl_cffi.requests import RequestsError
 
 from scraper.adapters.base import BaseAdapter, RetryableHTTPError
 from scraper.models import NormalizedJob
-
-BROWSER_USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/131.0.0.0 Safari/537.36"
-)
 
 
 def _normalize_work_mode(value: str | None) -> str | None:
@@ -45,14 +40,20 @@ class WorkdayAdapter(BaseAdapter):
 
     def _post_with_retries(
         self,
-        client: httpx.Client,
+        session: curl_requests.Session,
         api_url: str,
         body: dict[str, Any],
+        headers: dict[str, str],
     ) -> Any:
         for attempt in range(self.MAX_RETRIES + 1):
+            req_headers = dict(headers)
+            csrf_token = session.cookies.get("CALYPSO_CSRF_TOKEN")
+            if csrf_token:
+                req_headers["X-CALYPSO-CSRF-TOKEN"] = csrf_token
+
             try:
-                response = client.post(api_url, json=body)
-            except httpx.TransportError as exc:
+                response = session.post(api_url, json=body, headers=req_headers, timeout=30)
+            except RequestsError as exc:
                 if attempt >= self.MAX_RETRIES:
                     raise RetryableHTTPError(f"Transport error for {api_url}: {exc}") from exc
                 wait_s = min(2.0 ** (attempt + 1), 16.0) + random.uniform(0.5, 1.5)
@@ -98,17 +99,20 @@ class WorkdayAdapter(BaseAdapter):
         site = config["site"]
         host = config.get("base_url") or f"https://{tenant}.{wd_instance}.myworkdayjobs.com"
         host = host.rstrip("/")
+        site_url = f"{host}/{site}"
         api_url = f"{host}/wday/cxs/{tenant}/{site}/jobs"
         applied_facets = config.get("applied_facets") or {}
         max_pages = int(config.get("max_pages", 25))
-        delay_seconds = max(float(config.get("delay_seconds", self.DEFAULT_DELAY_SECONDS)), self.DEFAULT_DELAY_SECONDS)
+        delay_seconds = max(
+            float(config.get("delay_seconds", self.DEFAULT_DELAY_SECONDS)),
+            self.DEFAULT_DELAY_SECONDS,
+        )
 
-        headers = {
-            "User-Agent": BROWSER_USER_AGENT,
+        post_headers = {
             "Accept": "application/json",
             "Content-Type": "application/json",
             "Origin": host,
-            "Referer": f"{host}/{site}",
+            "Referer": site_url,
         }
 
         offset = 0
@@ -116,7 +120,14 @@ class WorkdayAdapter(BaseAdapter):
         total = 0
         jobs: list[NormalizedJob] = []
 
-        with httpx.Client(headers=headers, timeout=30.0, follow_redirects=True) as client:
+        with curl_requests.Session(impersonate="chrome") as session:
+            # Warmup GET so Cloudflare (__cf_bm) and Workday cookies populate the session
+            try:
+                session.get(site_url, allow_redirects=True, timeout=30)
+            except RequestsError as exc:
+                print(f"  [workday] warmup GET warning for {site_url}: {exc}")
+            time.sleep(1.5 + random.uniform(0.3, 0.8))
+
             while page < max_pages:
                 body = {
                     "appliedFacets": applied_facets,
@@ -124,7 +135,17 @@ class WorkdayAdapter(BaseAdapter):
                     "offset": offset,
                     "searchText": config.get("search_text", ""),
                 }
-                payload = self._post_with_retries(client, api_url, body)
+                try:
+                    payload = self._post_with_retries(session, api_url, body, post_headers)
+                except RetryableHTTPError as exc:
+                    if jobs and "429" in str(exc):
+                        print(
+                            f"  [workday] warning: {exc} on page {page + 1}; "
+                            f"returning {len(jobs)} jobs fetched so far."
+                        )
+                        break
+                    raise
+
                 postings = payload.get("jobPostings", []) if isinstance(payload, dict) else []
                 page_total = int(payload.get("total", 0)) if isinstance(payload, dict) else 0
                 if page_total > 0:
