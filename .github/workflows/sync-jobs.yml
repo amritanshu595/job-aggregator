@@ -1,0 +1,42 @@
+name: Sync Jobs
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      company:
+        description: Optional company slug to sync (leave blank for all enabled companies)
+        required: false
+        type: string
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      REVALIDATE_URL: ${{ secrets.REVALIDATE_URL }}
+      REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Install scraper dependencies
+        run: python -m pip install --upgrade pip && pip install -r scraper/requirements.txt
+
+      - name: Run job sync
+        run: |
+          if [ -n "${{ inputs.company }}" ]; then
+            python -m scraper.main --company "${{ inputs.company }}"
+          else
+            python -m scraper.main
+          fi

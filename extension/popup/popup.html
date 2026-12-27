@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobPilot Autofill</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="header">
+      <span class="brand">JobPilot</span>
+      <span id="profile-badge" class="badge badge-pending">Checking…</span>
+    </div>
+
+    <p id="status-text" class="status-text">Ready to fill the current application page.</p>
+
+    <button type="button" id="btn-autofill" class="btn btn-primary">Autofill This Page</button>
+    <button type="button" id="btn-clear" class="btn btn-secondary">Clear Highlights</button>
+
+    <div class="footer">
+      <a href="#" id="link-options" class="options-link">Edit Master Profile</a>
+    </div>
+  </div>
+
+  <script src="../shared/profile.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

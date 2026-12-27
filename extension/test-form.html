@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobPilot Autofill — Offline Test Form</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 80px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f8;
+      color: #111827;
+    }
+    .wrap { max-width: 800px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .lead { margin: 0 0 20px; font-size: 13.5px; color: #4b5563; }
+    section {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    section h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px 16px;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 4px; }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+    .listbox-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #fff;
+      text-align: left;
+      font-size: 13px;
+      color: #6b7280;
+      cursor: pointer;
+    }
+    .submit-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+    .submit-btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 7px;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .note {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>JobPilot Offline Test Form</h1>
+    <p class="lead">
+      Load the extension, fill out your Master Profile, open this file in Chrome (enable "Allow access to file URLs" in
+      <code>chrome://extensions</code>), and click the extension popup's <strong>Autofill This Page</strong> button.
+    </p>
+
+    <section id="job-description">
+      <h2>Full-Stack / Backend Software Engineer — Acme Cloud</h2>
+      <p><strong>Location:</strong> Bengaluru, India (Hybrid)</p>
+      <p>
+        We are looking for a Backend / Full-Stack Engineer to build reliable data pipelines and fast developer-facing
+        web applications. You will design ingestion services in Python, build responsive dashboards using TypeScript
+        and Next.js, and model high-throughput relational schemas in PostgreSQL.
+      </p>
+      <p><strong>What you will do:</strong></p>
+      <ul>
+        <li>Build and maintain scalable Python APIs and background sync workers with retry and circuit-breaker safeguards.</li>
+        <li>Develop accessible, low-latency user interfaces with TypeScript, React, and Next.js App Router.</li>
+        <li>Optimize PostgreSQL queries, indexing strategies, and transactional migrations.</li>
+        <li>Collaborate closely with product and design to ship pragmatic, maintainable software.</li>
+      </ul>
+      <p><strong>Requirements:</strong></p>
+      <ul>
+        <li>Hands-on experience with Python, TypeScript, Next.js, and PostgreSQL.</li>
+        <li>Strong fundamentals in REST APIs, HTTP rate limiting, and debugging production issues.</li>
+        <li>Bonus: Familiarity with Docker, CI/CD pipelines, and automated testing.</li>
+      </ul>
+      <p>
+        Equal Opportunity Employer: Acme Cloud is an equal opportunity employer and considers all qualified applicants
+        without regard to race, color, religion, gender, national origin, age, or disability status.
+      </p>
+    </section>
+
+    <form id="test-form" onsubmit="event.preventDefault(); alert('Submit clicked manually (JobPilot never auto-submits).');">
+      <!-- 1. Greenhouse -->
+      <section>
+        <h2>1. Greenhouse Mock Section</h2>
+        <div class="grid">
+          <div>
+            <label for="first_name">First Name *</label>
+            <input type="text" id="first_name" name="job_application[first_name]" required>
+          </div>
+          <div>
+            <label for="last_name">Last Name *</label>
+            <input type="text" id="last_name" name="job_application[last_name]" required>
+          </div>
+          <div>
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="job_application[email]" required>
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="job_application[phone]">
+          </div>
+          <div>
+            <label for="job_application_location">Location</label>
+            <input type="text" id="job_application_location" name="job_application[location]">
+          </div>
+          <div>
+            <label for="gh_linkedin">LinkedIn Profile</label>
+            <input type="url" id="gh_linkedin" name="job_application[linkedin]">
+          </div>
+          <div>
+            <label for="gh_github">GitHub URL</label>
+            <input type="url" id="gh_github" name="job_application[github]">
+          </div>
+          <div>
+            <label for="gh_website">Website / Portfolio</label>
+            <input type="url" id="gh_website" name="job_application[website]">
+          </div>
+          <div id="resume_fieldset" class="full">
+            <label for="resume">Resume / CV (PDF)</label>
+            <input type="file" id="resume" name="resume" accept=".pdf,application/pdf">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Lever -->
+      <section>
+        <h2>2. Lever Mock Section</h2>
+        <div class="grid">
+          <div>
+            <label for="lv_name">Full Name</label>
+            <input type="text" id="lv_name" name="name">
+          </div>
+          <div>
+            <label for="lv_email">Email</label>
+            <input type="email" id="lv_email" name="email">
+          </div>
+          <div>
+            <label for="lv_phone">Phone</label>
+            <input type="tel" id="lv_phone" name="phone">
+          </div>
+          <div>
+            <label for="lv_org">Current Company</label>
+            <input type="text" id="lv_org" name="org">
+          </div>
+          <div>
+            <label for="lv_li">LinkedIn URL</label>
+            <input type="url" id="lv_li" name="urls[LinkedIn]">
+          </div>
+          <div>
+            <label for="lv_gh">GitHub URL</label>
+            <input type="url" id="lv_gh" name="urls[GitHub]">
+          </div>
+          <div>
+            <label for="lv_pf">Portfolio URL</label>
+            <input type="url" id="lv_pf" name="urls[Portfolio]">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Workday -->
+      <section>
+        <h2>3. Workday Mock Section (<code>data-automation-id</code>)</h2>
+        <div class="grid">
+          <div>
+            <label for="wd_first">Legal First Name</label>
+            <input type="text" id="wd_first" data-automation-id="legalNameSection_firstName">
+          </div>
+          <div>
+            <label for="wd_last">Legal Last Name</label>
+            <input type="text" id="wd_last" data-automation-id="legalNameSection_lastName">
+          </div>
+          <div>
+            <label for="wd_city">City</label>
+            <input type="text" id="wd_city" data-automation-id="addressSection_city">
+          </div>
+          <div>
+            <label for="wd_phone">Phone Number</label>
+            <input type="tel" id="wd_phone" data-automation-id="phone-number">
+          </div>
+          <div>
+            <label for="wd_email">Email Address</label>
+            <input type="email" id="wd_email" data-automation-id="email">
+          </div>
+          <div>
+            <label for="wd_li">LinkedIn</label>
+            <input type="url" id="wd_li" data-automation-id="linkedinQuestion">
+          </div>
+          <div>
+            <label>Custom Workday Dropdown (should highlight yellow)</label>
+            <button type="button" class="listbox-btn" aria-haspopup="listbox">Select One</button>
+          </div>
+          <div>
+            <label for="wd_resume">Workday Resume Upload</label>
+            <input type="file" id="wd_resume" data-automation-id="file-upload-input-ref" accept=".pdf,application/pdf">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Generic -->
+      <section>
+        <h2>4. Generic &amp; Review Mock Section</h2>
+        <div class="grid">
+          <div>
+            <label for="gen_college">College / University</label>
+            <input type="text" id="gen_college">
+          </div>
+          <div>
+            <label for="gen_degree">Degree</label>
+            <input type="text" id="gen_degree">
+          </div>
+          <div>
+            <label for="gen_major">Major / Field of Study</label>
+            <input type="text" id="gen_major">
+          </div>
+          <div>
+            <label for="gen_cgpa">CGPA / GPA</label>
+            <input type="text" id="gen_cgpa">
+          </div>
+          <div>
+            <label for="gen_grad">Graduation Year</label>
+            <input type="text" id="gen_grad">
+          </div>
+          <div>
+            <label for="gen_yoe">Years of Experience</label>
+            <input type="text" id="gen_yoe">
+          </div>
+          <div>
+            <label for="gen_relocate">Willing to Relocate</label>
+            <select id="gen_relocate">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div>
+            <label for="gen_notice">Notice Period</label>
+            <input type="text" id="gen_notice">
+          </div>
+          <div>
+            <label for="gen_prefilled">Pre-filled Field (should NOT be overwritten)</label>
+            <input type="text" id="gen_prefilled" name="city" value="Existing Manual Value">
+          </div>
+          <div>
+            <label for="gen_required_unmatched">Custom Security Clearance Code *</label>
+            <input type="text" id="gen_required_unmatched" required placeholder="Unmatched required -> yellow">
+          </div>
+          <div class="full">
+            <label for="gen_why">Describe a technical project you built and the hardest challenge you solved.</label>
+            <textarea id="gen_why" placeholder="Write a short response or click Draft with AI…"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="submit-row">
+        <button type="submit" class="submit-btn">Submit Application</button>
+      </div>
+      <p class="note">Expected highlights: Green for matched fields, Yellow for the custom dropdown, required unmatched field, and open-ended textarea. Editing or blurring a yellow field clears its warning border.</p>
+    </form>
+  </div>
+</body>
+</html>

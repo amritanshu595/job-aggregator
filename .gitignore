@@ -1,0 +1,16 @@
+.env
+.env.local
+web/.env.local
+__pycache__/
+.venv/
+node_modules/
+web/node_modules/
+.next/
+web/.next/
+*.pyc
+
+# Personal extension exports & resumes
+extension/**/*.pdf
+extension/**/*profile*.json
+extension/**/*export*.json
+!extension/manifest.json

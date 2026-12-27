@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobPilot Autofill — Master Profile</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <h1>JobPilot Master Profile</h1>
+        <p class="subtitle">Stored locally in your browser via <code>chrome.storage.local</code>. Nothing is ever sent to any server.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-export" class="btn btn-secondary">Export JSON</button>
+        <button type="button" id="btn-import" class="btn btn-secondary">Import JSON</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <div id="status-banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+    <form id="profile-form" autocomplete="off">
+      <section class="card">
+        <h2>Personal Information</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" data-section="personal" data-key="firstName" placeholder="First name">
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" data-section="personal" data-key="lastName" placeholder="Last name">
+          </div>
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" data-section="personal" data-key="fullName" placeholder="First Last">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" data-section="personal" data-key="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" data-section="personal" data-key="phone" placeholder="+1 555 000 0000">
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" data-section="personal" data-key="city" placeholder="City">
+          </div>
+          <div class="field">
+            <label for="state">State / Region</label>
+            <input type="text" id="state" data-section="personal" data-key="state" placeholder="State or Province">
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input type="text" id="country" data-section="personal" data-key="country" placeholder="Country">
+          </div>
+          <div class="field">
+            <label for="linkedin">LinkedIn URL</label>
+            <input type="url" id="linkedin" data-section="personal" data-key="linkedin" placeholder="https://linkedin.com/in/your-handle">
+          </div>
+          <div class="field">
+            <label for="github">GitHub URL</label>
+            <input type="url" id="github" data-section="personal" data-key="github" placeholder="https://github.com/your-handle">
+          </div>
+          <div class="field">
+            <label for="portfolio">Portfolio / Website URL</label>
+            <input type="url" id="portfolio" data-section="personal" data-key="portfolio" placeholder="https://your-site.example">
+          </div>
+          <div class="field">
+            <label for="currentCompany">Current Company</label>
+            <input type="text" id="currentCompany" data-section="personal" data-key="currentCompany" placeholder="Current employer">
+          </div>
+          <div class="field">
+            <label for="currentTitle">Current Title</label>
+            <input type="text" id="currentTitle" data-section="personal" data-key="currentTitle" placeholder="Software Engineer">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Education</h2>
+        <div class="grid">
+          <div class="field field-wide">
+            <label for="college">College / University</label>
+            <input type="text" id="college" data-section="education" data-key="college" placeholder="University name">
+          </div>
+          <div class="field">
+            <label for="degree">Degree</label>
+            <input type="text" id="degree" data-section="education" data-key="degree" placeholder="B.Tech / B.S. / M.S.">
+          </div>
+          <div class="field">
+            <label for="major">Major / Field of Study</label>
+            <input type="text" id="major" data-section="education" data-key="major" placeholder="Computer Science">
+          </div>
+          <div class="field">
+            <label for="cgpa">CGPA / GPA</label>
+            <input type="text" id="cgpa" data-section="education" data-key="cgpa" placeholder="e.g. 8.5 / 3.8">
+          </div>
+          <div class="field">
+            <label for="graduationYear">Graduation Year</label>
+            <input type="text" id="graduationYear" data-section="education" data-key="graduationYear" placeholder="e.g. 2025">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Screening &amp; Preferences</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="yearsOfExperience">Years of Experience</label>
+            <input type="text" id="yearsOfExperience" data-section="screening" data-key="yearsOfExperience" placeholder="e.g. 2">
+          </div>
+          <div class="field">
+            <label for="noticePeriod">Notice Period</label>
+            <input type="text" id="noticePeriod" data-section="screening" data-key="noticePeriod" placeholder="e.g. Immediate / 30 days">
+          </div>
+          <div class="field">
+            <label for="workAuthorization">Work Authorization</label>
+            <input type="text" id="workAuthorization" data-section="screening" data-key="workAuthorization" placeholder="e.g. Yes / Authorized">
+          </div>
+          <div class="field">
+            <label for="requiresSponsorship">Requires Sponsorship</label>
+            <input type="text" id="requiresSponsorship" data-section="screening" data-key="requiresSponsorship" placeholder="e.g. No / Yes">
+          </div>
+          <div class="field">
+            <label for="willingToRelocate">Willing to Relocate</label>
+            <input type="text" id="willingToRelocate" data-section="screening" data-key="willingToRelocate" placeholder="e.g. Yes / No">
+          </div>
+          <div class="field">
+            <label for="expectedCtc">Expected CTC / Salary</label>
+            <input type="text" id="expectedCtc" data-section="screening" data-key="expectedCtc" placeholder="Expected compensation">
+          </div>
+          <div class="field">
+            <label for="currentCtc">Current CTC / Salary</label>
+            <input type="text" id="currentCtc" data-section="screening" data-key="currentCtc" placeholder="Current compensation">
+          </div>
+          <div class="field">
+            <label for="howDidYouHear">How Did You Hear About Us</label>
+            <input type="text" id="howDidYouHear" data-section="screening" data-key="howDidYouHear" placeholder="e.g. LinkedIn / Company Careers">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>AI Drafting (Local Ollama)</h2>
+        <p class="hint">
+          Draft answers for yellow-highlighted open-ended textareas using your local Ollama instance. All prompts stay on your machine.
+        </p>
+        <div class="toggle-row">
+          <label class="checkbox-label" for="aiEnabled">
+            <input type="checkbox" id="aiEnabled">
+            <span>Enable local AI drafting</span>
+          </label>
+        </div>
+        <div class="grid">
+          <div class="field field-wide">
+            <label for="skills">Skills (comma-separated)</label>
+            <input type="text" id="skills" placeholder="e.g. C++, Python, TypeScript, Next.js, PostgreSQL">
+          </div>
+          <div class="field field-wide">
+            <label for="bioSummary">Bio Summary (3–5 lines of background, internships, and key projects)</label>
+            <textarea id="bioSummary" rows="4" placeholder="Summarize your experience, internships, and notable technical projects so the local model has real context."></textarea>
+          </div>
+          <div class="field">
+            <label for="ollamaUrl">Ollama URL</label>
+            <input type="url" id="ollamaUrl" placeholder="http://127.0.0.1:11434">
+          </div>
+          <div class="field">
+            <label for="ollamaModel">Model</label>
+            <input type="text" id="ollamaModel" placeholder="qwen2.5:3b">
+          </div>
+        </div>
+        <div class="ollama-test-row">
+          <button type="button" id="btn-test-ollama" class="btn btn-secondary">Test Ollama Connection</button>
+          <span id="ollama-status" class="ollama-status"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Resume PDF</h2>
+        <p class="hint">Stored locally as base64 in Chrome storage. Maximum file size: <strong>4 MB</strong>.</p>
+        <div class="resume-row">
+          <input type="file" id="resume-file" accept="application/pdf,.pdf">
+          <button type="button" id="btn-remove-resume" class="btn btn-secondary" hidden>Remove</button>
+        </div>
+        <p id="resume-status" class="resume-status">No resume uploaded.</p>
+      </section>
+
+      <div class="footer-actions">
+        <button type="submit" id="btn-save" class="btn btn-primary">Save Master Profile</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="../shared/profile.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

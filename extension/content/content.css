@@ -1,0 +1,278 @@
+.jp-filled {
+  border: 2px solid #16a34a !important;
+  background-color: rgba(22, 163, 74, 0.08) !important;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15) !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.jp-review {
+  border: 2px solid #eab308 !important;
+  background-color: rgba(234, 179, 8, 0.10) !important;
+  box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.18) !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#jp-widget-root {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  color: #0f172a;
+}
+
+.jp-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 6px 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.jp-pill-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-pill.jp-collapsed {
+  border-radius: 999px;
+}
+
+.jp-pill.jp-collapsed .jp-controls,
+.jp-pill.jp-collapsed .jp-status,
+.jp-pill.jp-collapsed .jp-meta-row,
+.jp-pill.jp-collapsed .jp-jd-drawer {
+  display: none !important;
+}
+
+.jp-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.jp-role-line {
+  font-size: 11px;
+  font-weight: 500;
+  color: #475569;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jp-paste-jd-toggle {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.jp-paste-jd-toggle:hover {
+  background: #f1f5f9;
+}
+
+.jp-paste-jd-toggle.jp-active {
+  background: #fef9c3;
+  border-color: #eab308;
+  color: #854d0e;
+}
+
+.jp-jd-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.jp-jd-input {
+  width: 100%;
+  min-width: 260px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-family: inherit;
+  font-size: 11.5px;
+  color: #0f172a;
+  background: #f8fafc;
+  resize: vertical;
+}
+
+.jp-jd-input:focus {
+  outline: none;
+  border-color: #eab308;
+  background: #ffffff;
+}
+
+.jp-jd-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jp-jd-hint {
+  font-size: 10.5px;
+  color: #64748b;
+}
+
+.jp-jd-clear {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.jp-jd-clear:hover {
+  color: #0f172a;
+}
+
+.jp-toggle {
+  appearance: none;
+  border: none;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.jp-toggle:hover {
+  background: #1e293b;
+}
+
+.jp-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jp-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.jp-btn-fill {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.jp-btn-fill:hover {
+  background: #15803d;
+}
+
+.jp-btn-clear {
+  background: #f8fafc;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.jp-btn-clear:hover {
+  background: #f1f5f9;
+}
+
+.jp-btn-ai {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #eab308;
+}
+
+.jp-btn-ai:hover {
+  background: #fef08a;
+}
+
+.jp-btn-ai:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.jp-status {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #334155;
+  padding-right: 4px;
+  white-space: nowrap;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jp-status.jp-status-error {
+  color: #b91c1c;
+}
+
+.jp-ai-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.jp-ai-btn {
+  appearance: none;
+  border: 1px solid #eab308;
+  background: #fef9c3;
+  color: #854d0e;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.jp-ai-btn:hover {
+  background: #fef08a;
+}
+
+.jp-ai-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.jp-ai-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #854d0e;
+  background: #fef9c3;
+  border: 1px solid #fde047;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.jp-ai-error {
+  font-size: 11px;
+  font-weight: 500;
+  color: #b91c1c;
+}
