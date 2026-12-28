@@ -23,4 +23,7 @@ npm install
 npm run dev
 ```
 
+to run main job-aggregator website :- https://job-aggregator-sand.vercel.app/
+
+
 Configure `DATABASE_URL` in `.env` (for `scraper/`) and `web/.env.local` (for `web/`). See [ARCHITECTURE.md](ARCHITECTURE.md#7-operations-cli-commands--environment-variables) for all CLI commands, tests, and environment variables.
